@@ -146,3 +146,70 @@ dialog .close{width:44px;height:44px}
 .occasion-arrow::after{content:"";position:absolute;right:0;top:0;width:14px;height:1px;background:currentColor;transform-origin:right center;transform:rotate(-45deg)}
 .occasion-option.active{box-shadow:inset 2px 0 0 var(--cream);padding-left:12px;background:#ffffff12}
 .occasion-cta .occasion-arrow{opacity:1;flex:none}
+
+/* Mobile-only editorial chapter index: separate photographs from the typography. */
+@media (max-width:600px) {
+  .chapter-links {
+    grid-template-columns: minmax(0,1fr);
+    background: var(--cream);
+    padding: 20px 6% 26px;
+    gap: 0;
+  }
+  .chapter-link {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) clamp(88px,29vw,145px);
+    align-items: center;
+    gap: 14px;
+    min-height: 0;
+    padding: 16px 0;
+    color: var(--burg);
+    border-top: 1px solid var(--line);
+    isolation: auto;
+    overflow: visible;
+  }
+  .chapter-link:last-child { border-bottom: 1px solid var(--line); }
+  .chapter-link > div { grid-area: 1 / 1; min-width: 0; }
+  .chapter-link::before {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 2;
+    z-index: auto;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-image: var(--pic);
+    background-size: cover;
+    background-position: center;
+    background-color: #e7dacc;
+    transform: none;
+    transition: none;
+  }
+  .chapter-link:first-child::before { background-image: url('assets/prawns.jpg'); }
+  .chapter-link:nth-child(2)::before { background-position: 53% 43%; }
+  .chapter-link:hover::before { transform: none; }
+  .chapter-link .eyebrow {
+    font-size: clamp(.58rem,1.7vw,.69rem);
+    line-height: 1.3;
+    letter-spacing: .13em;
+    margin-bottom: 8px;
+    color: #876654;
+  }
+  .chapter-link h2 {
+    font-size: clamp(1.23rem,4.9vw,1.85rem);
+    line-height: 1.05;
+    letter-spacing: -.045em;
+    margin-bottom: 8px;
+    hyphens: auto;
+    overflow-wrap: normal;
+  }
+  .chapter-link .line-link {
+    font-size: clamp(.72rem,2.7vw,.84rem);
+    line-height: 1.35;
+    padding: 3px 0;
+    border-bottom-color: #59131e80;
+  }
+  .chapter-link:active { background: #59131e08; }
+}
+@media (max-width:360px) {
+  .chapter-link { grid-template-columns: minmax(0,1fr) 82px; gap: 10px; padding: 13px 0; }
+  .chapter-link h2 { font-size: 1.2rem; }
+}
